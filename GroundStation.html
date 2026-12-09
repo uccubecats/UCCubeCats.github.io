@@ -64,37 +64,122 @@
 <section id="main" class="wrapper">
     <div class="inner">
         <div class="content">
-            <header>
-                <h2>About</h2>
-            </header>
-            <p>This page is still under construction - Come back later.</p>
+            <h2>Background</h2>
+            <p> The UC CubeCats Ground Station is a collaborative project between UC CubeCats, the Cincinnati Astronomical Society (CAS), and UCARC. 
+                The project provides our team with a direct radio link to satellites in low Earth orbit, allowing us to track satellites, establish communications, and receive mission data. 
+                Our primary focus is currently establishing communication with LEOPARDSat-1 and downloading its mission data. 
+                Between passes, the station is also used to track other satellites, providing valuable opportunities to test our systems and gain hands-on experience with satellite communications. 
+                The ground station will also play an important role in supporting future CubeCats missions, including HABSat-1.</p>
+            <center>               
+                <img src="images/Other/groundstation.png" alt=""  style="max-width:48.27%;">
+                <img src="images/Other/shed.jpeg" alt="" style="max-width:49.73%;">
+                <p><i>(Left) A portable ground station setup for testing antennas and radio communications
+                <br>
+                (Right) A dedicated ground station equipped with antennas for satellite tracking and communications</i></p>
+            </center>
+            <p> The ground station remains an ongoing development project. 
+                While the hardware has been constructed and the software can operate autonomously, a confirmed two-way communication link with LEOPARDSat-1 has yet to be established. 
+                As development continues, the team is working to improve the station's reliability and communication capabilities, establishing a foundation for current and future satellite missions.</p>
         </div><br>
+        
+        <div class="content">
+            <header>
+                <h2>Objectives</h2>
+            </header>
+            <ol>
+                <li>
+                    <b>Track low Earth orbit satellites:</b> Build and maintain a ground station with our partners. LEOPARDSat-1 is our current priority, HABSat-1 is next once it launches, and we can easily add other satellites as needed.
+                </li>
+                <li>
+                    <b>Run LEOPARDSat-1 mission ops:</b> Communicate on the UHF amateur band to send commands and pull down telemetry and stored radiation-payload data.
+                </li>
+                <li>
+                    <b>Experiential Learning:</b> Give students hands-on experience with RF hardware, antenna control, orbital mechanics, and flight-operations software.
+                </li>
+            </ol>
+        </div><br>
+
+        <div class="content">
+            <header>
+                <h2>System Details</h2>
+            </header>
+            <p> The ground station operates autonomously using a Raspberry Pi running custom Python software. 
+                The software controls antenna positioning, transmits commands, and records incoming satellite signals, allowing the station to operate around the clock without manual intervention.</p>
+         
+            <h3>Antenna & Rotator</h3>
+            <p> The station utilizes a Yaesu G-5500 azimuth and elevation rotator, operated by a GS-232B controller through a serial connection. 
+                With a 450-degree azimuth range, the system automatically adjusts the antenna's position to track satellites as they pass overhead.</p>
+
+            <h3>Transmit Radio</h3>
+            <p> A Semtech SX1278 transceiver is responsible for transmitting encrypted UHF commands at 1200 bps using frequency-shift keying (FSK).
+                Real-time Doppler correction adjusts the transmission frequency to account for the relative motion of satellites.</p>
+                
+            <h3>Recieve Radio</h3>
+            <p> A dedicated, receive-only RTL-SDR captures and records raw radio signals throughout each satellite pass.
+                These recordings can then be processed and decoded by our software to recover incoming satellite data.</p>
+                
+            <h3>Pass Prediction</h3>
+            <p> Using up-to-date orbital elements (TLEs) and the Skyfield Python library, the software automatically predicts and schedules upcoming satellite passes, prioritizing LEOPARDSat-1. 
+                The system is designed to accommodate future missions, such as HABSat-1, by simply providing their satellite catalog numbers and radio configurations.</p>
+
+            <h3>Software</h3>
+            <p> The ground station software operates continuously as a supervised service, enabling autonomous operation while monitoring system performance. 
+                It automatically sends alerts when issues arise and forwards telemetry to our backend for monitoring and analysis.</p>
+        </div><br>
+
+        <div class="content">
+          <p> <b>*Note:</b> The Ground Station project is still actively under development, and this page is a work in progress. 
+              As the project continues to evolve, additional information, technical details, and mission updates will be added. Stay tuned for more! </p>
+        </div><br>
+
     </div>
 </section>
 
 <!-- Team -->
-<!--section id="cta3" class="wrapper">
+<section id="cta3" class="wrapper">
     <div class="inner">
 
         <header class="special">
-            <h2>Project Team Leads</h2>
+            <h2><strong>Project Leads</strong></h2>
         </header>
-
+        
         <div class="highlights">
-
             <section>
                 <div class="content">
                     <header>
-                        <h3>Project Lead</h3>
+                        <h3>Primary Developer</h3>
                     </header>
-                    <img src="images/Leopard Logo.png" alt="" height=150px>
-                    <p>Vincent Feldman<br><a href="mailto:feldmavp@mail.uc.edu">feldmavp@mail.uc.edu</a></p>
+                    <img style="border-radius: 50%" src="images/HABsat Logo.png" alt="" height=150px>
+                    <p>Matthew Goldsberry<br><a href="goldsbme@mail.uc.edu">goldsbme@mail.uc.edu</a></p>
                 </div>
             </section>
-            
+            <section>
+                <div class="content">
+                    <header>
+                        <h3>HABSat-1 GS Lead</h3>
+                    </header>
+                    <img style="border-radius: 50%" src="images/HABsat Logo.png" alt="" height=150px>
+                    <p>Caden O'Leary<br><a href="olearycb@mail.uc.edu">olearycb@mail.uc.edu</a></p>
+                </div>
+            </section>
+            <section>
+                <div class="content">
+                    <header>
+                        <h3>Radio HW & SW</h3>
+                    </header>
+                    <img style="border-radius: 50%" src="images/HABsat Logo.png" alt="" height=150px>
+                    <p>Matthew Verbryke<br><a href="verbrymr@mail.uc.edu">verbrymr@mail.uc.edu</a></p>
+                </div>
+            </section>
+            <section>
+                <div class="content2"></div>
+            </section>
+            <section>
+                <div class="content2"></div>
+            </section>
         </div>
     </div>
-</section-->
+</section>
 
 <!-- Footer -->
 <footer id="footer">
